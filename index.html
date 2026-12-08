@@ -48,23 +48,23 @@ textarea{width:100%;height:190px;resize:both;border:1px solid #888;background:#f
 </style>
 </head>
 <body>
-<div id="boot"><div class="bootlogo">Door<span>-</span>OS</div><div class="boot-sub">32-bit personal computer system</div><div class="bootbar"><i></i></div><div class="bootcopy">Welcome. Door-OS is ready to be installed.</div><button class="xpbtn" id="boot-start" style="margin-top:22px;min-width:150px">Install Door-OS</button><div style="color:#666;font-size:10px;margin-top:12px">Setup will not begin until you choose Install.</div></div>
-<div id="installer">
+<div id="boot" style="display:none"></div><div id="installer" style="display:none">
  <div class="installer-window">
   <div class="inst-head">Door-OS Setup Wizard</div>
   <div class="inst-content"><h2 id="inst-title">Installing Retro Assistant</h2><p id="inst-copy">A desktop assistant is being installed as part of Door-OS.</p><div class="progress"><span id="inst-progress"></span></div><p id="inst-status">Preparing assistant files...</p></div>
   <div class="inst-foot"><button class="xpbtn" id="inst-next" disabled>Please wait...</button></div>
  </div>
 </div>
-<div id="desktop" hidden>
+<div id="desktop">
  <div id="wallpaper"></div><div id="desktop-brand">Door-OS · 32-BIT</div><div id="hint">Windows XP-style desktop environment</div>
  <div class="desktop-icon" style="left:14px;top:16px" data-app="computer"><span class="ico">🖥️</span>My Computer</div>
  <div class="desktop-icon" style="left:14px;top:105px" data-app="documents"><span class="ico">📁</span>My Documents</div>
  <div class="desktop-icon" style="left:14px;top:194px" data-app="notepad"><span class="ico">📝</span>Notepad</div>
  <div class="desktop-icon" style="left:14px;top:283px" data-app="paint"><span class="ico">🎨</span>Paint</div>
  <div class="desktop-icon" style="left:14px;top:372px" data-app="cmd"><span class="ico">⌨️</span>Command Prompt</div>
+ <div class="desktop-icon" id="retro-installer-icon" style="left:14px;top:461px"><span class="ico">💿</span>Install Retro</div>
  <div id="bubble">Hello. I'm Retro.</div>
- <div id="retro" title="Retro — Door-OS assistant" aria-label="Retro, Door-OS assistant"><div class="arm l"></div><div class="arm r"></div><div class="monitor"><div class="screen"><div class="face">:)</div></div><div class="chin">DOOR-OS</div></div><div class="neck"></div><div class="body"></div><div class="leg l"></div><div class="leg r"></div></div>
+ <div id="retro" style="display:none" title="Retro — Door-OS assistant" aria-label="Retro, Door-OS assistant"><div class="arm l"></div><div class="arm r"></div><div class="monitor"><div class="screen"><div class="face">:)</div></div><div class="chin">DOOR-OS</div></div><div class="neck"></div><div class="body"></div><div class="leg l"></div><div class="leg r"></div></div>
  <div id="retro-panel"><div class="panelhead">Retro Assistant</div><div class="panelbody">Retro is installed and running with Door-OS.<p><button class="danger" id="delete-retro">Delete Retro</button></p><small>Assistant management</small></div></div>
  <div id="startmenu"><div class="menuhead">Door-OS <span style="float:right">32-bit</span></div><div class="menu-cols"><div class="menuleft"><div class="menuitem" data-app="computer">🖥️ My Computer</div><div class="menuitem" data-app="documents">📁 My Documents</div><div class="menuitem" data-app="notepad">📝 Notepad</div><div class="menuitem" data-app="paint">🎨 Paint</div><div class="menuitem" data-app="cmd">⌨️ Command Prompt</div><div class="menuitem" data-app="browser">🌐 Internet Explorer</div><div class="menuitem" data-app="calculator">🧮 Calculator</div><div class="menuitem" data-app="wordpad">📄 WordPad</div><div class="menuitem" data-app="solitaire">🃏 Solitaire</div><div class="menuitem" data-app="minesweeper">💣 Minesweeper</div></div><div class="menuright"><div class="menuitem" id="retro-settings">🖥️ Retro Assistant</div><div class="menuitem" data-app="help">❔ Help and Support</div><div class="menuitem" data-app="about">ℹ️ About Door-OS</div><div class="menuitem" data-app="control">⚙️ Control Panel</div><div class="menuitem" data-app="recycle">🗑️ Recycle Bin</div><div class="menuitem" data-app="soundrec">🎙️ Sound Recorder</div></div></div><div class="menubottom" id="shutdown">⏻ Turn Off Computer...</div></div>
  <div id="taskbar"><button id="start">▶ start</button><div id="taskapps"></div><div id="tray">🔊 <span id="clock"></span></div></div>
@@ -86,7 +86,7 @@ function speak(message,isGlitch){
  speechSynthesis.speak(u)}catch(e){}
 }
 function startInstall(){
- $('#boot').style.display='none';$('#installer').style.display='flex';
+ if(installed){say('I am already installed.',' :)');return} $('#installer').style.display='flex';
  const steps=[
   ['Checking Door-OS components...','Checking system files, available memory, and desktop compatibility.',8,'Scanning installation directory...'],
   ['Preparing assistant package...','Unpacking the Retro Assistant setup package and verifying its contents.',19,'Verifying package integrity...'],
@@ -99,7 +99,7 @@ function startInstall(){
  let i=0;const advance=()=>{if(i>=steps.length){$('#inst-next').disabled=false;$('#inst-next').textContent='Finish';$('#inst-status').textContent='Ready to enter Door-OS.';return}
  const s=steps[i++];$('#inst-title').textContent=s[0];$('#inst-copy').textContent=s[1];$('#inst-status').textContent=s[3]+'  Setup progress: '+s[2]+'%';$('#inst-progress').style.width=s[2]+'%';setTimeout(advance,2200)};
  setTimeout(advance,1100);
- $('#inst-next').onclick=()=>{if(i<steps.length)return;$('#installer').style.display='none';desktop.hidden=false;installed=true;setTimeout(()=>say("Hi. I'm Retro. Your assistant. I've finished installing.",':)',6500),650)};
+ $('#inst-next').onclick=()=>{if(i<steps.length)return;$('#installer').style.display='none';installed=true;retro.style.display='block';$('#retro-installer-icon').innerHTML='<span class="ico">🖥️</span>Retro Assistant';setTimeout(()=>say("Hi. I'm Retro. Your assistant. I've finished installing.",':)',6500),650)};
 }
 const apps={
  computer:{title:'My Computer',html:'<h3>My Computer</h3><p>Files stored on this simulated computer.</p><p>💽 <b>Local Disk (C:)</b> &nbsp; <span style="color:#777">Virtual drive</span></p><p>📁 Shared Documents</p><hr><p><b>System:</b> Door-OS 32-bit</p><p><b>Assistant:</b> Retro — installed</p>'},
@@ -146,7 +146,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-dr
 document.addEventListener('pointerup',()=>{if(drag?.el===retro)retro.classList.remove('dragging');setTimeout(()=>drag=null,0)});
 $('#shutdown').onclick=()=>{menu.classList.remove('show');say('Hey! You are shutting down? I was using that computer.','>:(',5500,true);setTimeout(()=>{desktop.innerHTML='<div style="position:absolute;inset:0;background:#000;color:#ddd;display:grid;place-items:center;font:20px Tahoma">It is now safe to turn off your computer.</div>'},1600)};
 setInterval(()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});if(installed&&Math.random()<.12&&!bubble.classList.contains('show')){retro.classList.add('glitch');face.textContent='?';setTimeout(()=>{retro.classList.remove('glitch');face.textContent=':)'},240)}},1000);
-$('#boot-start').addEventListener('click',startInstall);
+$('#retro-installer-icon').addEventListener('dblclick',startInstall);
 })();
 </script>
 </body>

@@ -11,11 +11,13 @@ A Windows XP-faithful desktop environment recreation with Door-OS branding.
 ## Retro assistant (planned after the OS foundation)
 
 - Retro is a built-in part of the Door-OS experience, not an optional add-on.
-- Voice: **low-bit robotic male voice**. Implement as browser-generated speech with audio processing for a crunchy, reduced-bit-depth computer sound; no external voice hardware is required.
+- Normal voice: **low-bit robotic male voice**.
+- Glitch/call-out voice: **deep, distorted computer voice**, used when Retro glitches or calls the user out.
+- Both voices should be implemented in-browser (for example, browser speech synthesis with audio processing); no external voice hardware is required.
 - First-run experience: a staged, fictional Retro download/installation sequence.
-- The in-experience delete/uninstall control should trigger Retro calling the user out and creating an uneasy moment, rather than simply presenting a normal uninstall flow.
-- Retro cannot be dismissed permanently from within the session; a page refresh resets the experience.
-- Keep this work scheduled after the OS foundation and core apps.
+- Include a clearly fictional **Delete Retro** prank button. It does not uninstall, disable, or remove Retro. Clicking it triggers Retro calling the user out and creating an uneasy moment.
+- The prank must not interfere with normal website navigation or browser controls. Visitors remain free to close or leave the website whenever they want. Refreshing the page resets the in-session experience.
+- Keep Retro's implementation scheduled after the OS foundation and core apps.
 
 ## Build order
 
@@ -23,7 +25,7 @@ A Windows XP-faithful desktop environment recreation with Door-OS branding.
 2. Core desktop applications and window management.
 3. Virtual computer, drives, folders, and files.
 4. Command Prompt integration with the user's latest PLC implementation.
-5. Retro's first-run sequence, personality, animation, and low-bit robotic male voice.
+5. Retro's first-run sequence, personality, animation, and two voice modes.
 
 ## Command Prompt
 

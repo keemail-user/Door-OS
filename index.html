@@ -87,10 +87,18 @@ function speak(message,isGlitch){
 }
 function startInstall(){
  $('#boot').style.display='none';$('#installer').style.display='flex';
- const steps=[['Checking Door-OS components...','Checking compatibility and preparing the assistant package.',12],['Copying Retro files...','Installing monitor interface, movement routines, and desktop hooks.',38],['Configuring voice module...','Setting up the low-bit robotic voice profile and glitch voice response.',66],['Registering startup assistant...','Retro will start automatically with Door-OS.',88],['Installation complete','Retro Assistant has been installed successfully.',100]];
+ const steps=[
+  ['Checking Door-OS components...','Checking system files, available memory, and desktop compatibility.',8,'Scanning installation directory...'],
+  ['Preparing assistant package...','Unpacking the Retro Assistant setup package and verifying its contents.',19,'Verifying package integrity...'],
+  ['Copying Retro files...','Copying monitor interface, movement routines, expressions, and desktop hooks.',39,'Copying RETRO.EXE...'],
+  ['Installing desktop components...','Registering Retro with the Door-OS desktop and loading assistant resources.',58,'Installing desktop integration...'],
+  ['Configuring voice module...','Preparing the low-bit robotic voice profile and glitch voice response.',76,'Configuring voice settings...'],
+  ['Registering startup assistant...','Adding Retro to startup so he is ready whenever Door-OS loads.',91,'Writing startup configuration...'],
+  ['Installation complete','Retro Assistant has been installed successfully.',100,'Finalizing setup...']
+ ];
  let i=0;const advance=()=>{if(i>=steps.length){$('#inst-next').disabled=false;$('#inst-next').textContent='Finish';$('#inst-status').textContent='Ready to enter Door-OS.';return}
- const s=steps[i++];$('#inst-title').textContent=s[0];$('#inst-copy').textContent=s[1];$('#inst-status').textContent='Setup progress: '+s[2]+'%';$('#inst-progress').style.width=s[2]+'%';setTimeout(advance,850)};
- setTimeout(advance,500);
+ const s=steps[i++];$('#inst-title').textContent=s[0];$('#inst-copy').textContent=s[1];$('#inst-status').textContent=s[3]+'  Setup progress: '+s[2]+'%';$('#inst-progress').style.width=s[2]+'%';setTimeout(advance,2200)};
+ setTimeout(advance,1100);
  $('#inst-next').onclick=()=>{if(i<steps.length)return;$('#installer').style.display='none';desktop.hidden=false;installed=true;setTimeout(()=>say("Hi. I'm Retro. Your assistant. I've finished installing.",':)',6500),650)};
 }
 const apps={

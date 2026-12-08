@@ -48,7 +48,7 @@ textarea{width:100%;height:190px;resize:both;border:1px solid #888;background:#f
 </style>
 </head>
 <body>
-<div id="boot"><div class="bootlogo">Door<span>-</span>OS</div><div class="boot-sub">32-bit personal computer system</div><div class="bootbar"><i></i></div><div class="bootcopy">Starting Door-OS...</div></div>
+<div id="boot"><div class="bootlogo">Door<span>-</span>OS</div><div class="boot-sub">32-bit personal computer system</div><div class="bootbar"><i></i></div><div class="bootcopy">Welcome. Door-OS is ready to be installed.</div><button class="xpbtn" id="boot-start" style="margin-top:22px;min-width:150px">Install Door-OS</button><div style="color:#666;font-size:10px;margin-top:12px">Setup will not begin until you choose Install.</div></div>
 <div id="installer">
  <div class="installer-window">
   <div class="inst-head">Door-OS Setup Wizard</div>
@@ -146,7 +146,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-dr
 document.addEventListener('pointerup',()=>{if(drag?.el===retro)retro.classList.remove('dragging');setTimeout(()=>drag=null,0)});
 $('#shutdown').onclick=()=>{menu.classList.remove('show');say('Hey! You are shutting down? I was using that computer.','>:(',5500,true);setTimeout(()=>{desktop.innerHTML='<div style="position:absolute;inset:0;background:#000;color:#ddd;display:grid;place-items:center;font:20px Tahoma">It is now safe to turn off your computer.</div>'},1600)};
 setInterval(()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});if(installed&&Math.random()<.12&&!bubble.classList.contains('show')){retro.classList.add('glitch');face.textContent='?';setTimeout(()=>{retro.classList.remove('glitch');face.textContent=':)'},240)}},1000);
-setTimeout(startInstall,1300);
+$('#boot-start').addEventListener('click',startInstall);
 })();
 </script>
 </body>

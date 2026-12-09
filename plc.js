@@ -32,7 +32,7 @@ function createRuntime(io){
   let p=0;const primary=()=>{const t=ts[p++];if(!t)throw new PLCError(line,"incomplete expression");if(t.k==="n")return t.v;if(t.k==="r")return Number(get(refOf(t.v,line),line));if(t.v==="("){const v=add();if(!ts[p]||ts[p++].v!==")")throw new PLCError(line,"missing closing parenthesis");return v;}throw new PLCError(line,"invalid number");};
   const power=()=>{let v=primary();if(ts[p]&&ts[p].v==="^"){p++;const n=unary();if(v===0&&n<0)throw new PLCError(line,"zero cannot have a negative exponent");v=Math.pow(v,n);}return v;};
   const unary=()=>{if(ts[p]&&["-","+","NEG"].includes(ts[p].v)){const op=ts[p++].v;return(op==="-"||op==="NEG"?-1:1)*unary();}return power();};
-  const mul=()=>{let v=unary();while(ts[p]&&["*","/","%"].includes(ts[p].v)){const op=ts[p++].v,n=unary();if((op==="/"||op==="%")&&n===0)throw new PLCError(line,op===" / "?"division by zero":"remainder by zero");v=op==="*"?v*n:op==="/"?v/n:v%n;}return v;};
+  const mul=()=>{let v=unary();while(ts[p]&&["*","/","%"].includes(ts[p].v)){const op=ts[p++].v,n=unary();if((op==="/"||op==="%")&&n===0)throw new PLCError(line,op==="/"?"division by zero":"remainder by zero");v=op==="*"?v*n:op==="/"?v/n:v%n;}return v;};
   const add=()=>{let v=mul();while(ts[p]&&(ts[p].v==="+"||ts[p].v==="-")){const op=ts[p++].v,n=mul();v=op==="+"?v+n:v-n;}return v;};
   const v=add();if(p!==ts.length)throw new PLCError(line,"unexpected characters in expression");if(!Number.isFinite(v))throw new PLCError(line,"calculation produced an invalid number");return v;
  }

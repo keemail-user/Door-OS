@@ -1,36 +1,31 @@
 # Door-OS
 
-A Windows XP-faithful desktop environment recreation with Door-OS branding.
+A browser-based, Windows XP-faithful desktop recreation with Door-OS branding.
 
-## Visual direction
+## Product direction
 
-- Recreate the Windows XP experience as faithfully as practical: Luna blue title bars, the green Start button, XP-style taskbar and Start menu, classic window controls, desktop icons, and the Bliss-inspired desktop presentation.
-- Keep Door-OS branding in appropriate system details (system name, About/System information, startup/login branding) without replacing the recognizable Windows XP visual language.
-- Target a nostalgic 32-bit desktop feel.
+- XP Luna visual language: blue title bars, green Start button, XP-style taskbar, desktop icons, and the supplied wallpaper image.
+- Door-OS branding stays in system details; it should not replace the recognizable XP visual language.
+- The desktop loads directly. Retro is installed later by opening the **Install Retro** desktop icon.
+- Retro is a built-in assistant after installation. The fake Delete Retro flow is a prank only; it never removes him or blocks normal browser exit.
 
-## Retro assistant (planned after the OS foundation)
+## Applications
 
-- Retro is a built-in part of the Door-OS experience, not an optional add-on.
-- Normal voice: **low-bit robotic male voice**.
-- Glitch/call-out voice: **deep, distorted computer voice**, used when Retro glitches or calls the user out.
-- Both voices should be implemented in-browser (for example, browser speech synthesis with audio processing); no external voice hardware is required.
-- First-run experience: a staged, fictional Retro download/installation sequence.
-- Include a clearly fictional **Delete Retro** prank button. It does not uninstall, disable, or remove Retro. Clicking it triggers Retro calling the user out and creating an uneasy moment.
-- The prank must not interfere with normal website navigation or browser controls. Visitors remain free to close or leave the website whenever they want. Refreshing the page resets the in-session experience.
-- Keep Retro's implementation scheduled after the OS foundation and core apps.
+The desktop includes My Computer, My Documents, Notepad, Paint, Command Prompt, Internet Explorer (fictional Door-OS pages), Calculator, WordPad, Solitaire, Minesweeper, Control Panel, Recycle Bin, Sound Recorder, Help, and About.
 
-## Build order
+Some applications are still simulations or incomplete. In particular, Solitaire and parts of Control Panel / virtual file storage need further work. The pretend browser intentionally stays inside the fictional Door-OS network.
 
-1. Windows XP-faithful desktop shell and system UI.
-2. Core desktop applications and window management.
-3. Virtual computer, drives, folders, and files.
-4. Command Prompt integration with the user's latest PLC implementation.
-5. Retro's first-run sequence, personality, animation, and two voice modes.
+## PLC
 
-## Command Prompt
+- `plc.c` is the preserved native PLC 0.2.0 source that was previously uploaded.
+- `plc.js` is the browser-side PLC 0.3.0 interpreter used by Command Prompt. It implements the recovered 0.3.0 language rules: 1-based arrays, variables, arithmetic, logic values, INPUT?, OUT?, BUT? choices, IF?/ELSE IF?/ELSE?/THEN?, LOOP?/?LOOP, and WHY/TRY diagnostics.
+- Open Command Prompt and type `PLC` to enter the interpreter. Type `EXIT` to return to the DOS prompt, or `RESET` while in PLC mode to clear variables and arrays.
+- The browser interpreter is a JavaScript implementation of the language specification; it is not a WebAssembly build of the C source.
 
-The Command Prompt is intended to support the latest PLC language implementation, not a made-up substitute. Integrate the actual latest PLC source once it is available to the project. Preserve its existing syntax, arrays, arithmetic behavior, and diagnostic/error messages.
+## Checks
+
+GitHub Actions runs the PLC regression suite with Node's built-in test runner.
 
 ## Current status
 
-Early desktop prototype. The current app set and visual styling are scaffolding, not the finished XP-faithful implementation.
+This is an active recreation, not a finished Windows XP clone. The shell and app collection still need a visual and functional polish pass; see the repository issues / subsequent commits for ongoing work.

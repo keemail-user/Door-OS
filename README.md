@@ -13,7 +13,7 @@ A browser-based, Windows XP-faithful desktop recreation with Door-OS branding.
 
 The desktop includes My Computer, My Documents, Notepad, Paint, Command Prompt, Internet Explorer (fictional Door-OS pages), Calculator, WordPad, Solitaire, Minesweeper, Control Panel, Recycle Bin, Sound Recorder, Help, and About.
 
-Some applications are still simulations or incomplete. In particular, Solitaire and parts of Control Panel / virtual file storage need further work. The pretend browser intentionally stays inside the fictional Door-OS network.
+Several applications now have working interactions: Klondike Solitaire, Minesweeper, Paint, Notepad, WordPad, Calculator, and microphone-based Sound Recorder. Control Panel and the virtual file system still need deeper implementation. The pretend browser intentionally stays inside the fictional Door-OS network.
 
 ## PLC
 

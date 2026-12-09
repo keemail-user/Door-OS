@@ -72,13 +72,13 @@ test("array indexes outside the declared range are diagnosed", async () => {
 
 test("ELSE IF selects the first true branch", async () => {
   const { plc, output } = runtime();
-  await plc.run("#?1=2?#\\nIF? ?1==1\\n?!\"\"1\"\"!?\\nELSE IF? ?1==2\\n?!\"\"2\"\"!?\\nELSE?\\n?!\"\"3\"\"!?\\nTHEN?");
+  await plc.run("#?1=2?#\nIF? ?1==1\n?!\"\"1\"\"!?\nELSE IF? ?1==2\n?!\"\"2\"\"!?\nELSE?\n?!\"\"3\"\"!?\nTHEN?");
   assert.deepEqual(output, ["B"]);
 });
 
 test("ambiguous logic values cannot silently pass as false conditions", async () => {
   const { plc, output } = runtime();
-  const result = await plc.run("IF? MAYBE\\n?!\"\"25\"\"!?\\nTHEN?");
+  const result = await plc.run("IF? MAYBE\n?!\"\"25\"\"!?\nTHEN?");
   assert.equal(result.ok, false);
-  assert.match(output.join("\\n"), /resolve it to TRUE or FALSE/);
+  assert.match(output.join("\n"), /resolve it to TRUE or FALSE/);
 });
